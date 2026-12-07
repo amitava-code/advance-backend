@@ -10,7 +10,7 @@ export default function initializeSocket(httpServer){
 
         socket.on('elon', (msg)=>{        //frontend -> backend
             console.log('Elon event recieved with message:', msg)
-            io.emit('musk')     //backend -> frontend
+            socket.broadcast.emit('musk')     //backend -> frontend
         })
 
         socket.on('disconnect', ()=>{

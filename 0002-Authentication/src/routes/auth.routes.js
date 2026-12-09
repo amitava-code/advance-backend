@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import registeruser from '../controller/auth.controller.js'
+import {registeruser, getMe} from '../controller/auth.controller.js'
 
 
 const authRouter = Router()
@@ -8,7 +8,13 @@ const authRouter = Router()
  * POST /api/auth/register
  */
 
-authRouter.post('/register' ,registeruser)
+authRouter.post('/register' , registeruser)
+
+
+/**
+ * GET /api/auth/get-me
+ */
+authRouter.get('/get-me', getMe)
 
 
 export default authRouter
